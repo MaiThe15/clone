@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  trading-app:
+    build: .
+    container_name: trading_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      # Dòng này cực quan trọng: Nó nối thư mục máy bạn với Docker
+      # Giúp bạn thấy ngay các file output (ảnh, csv mới) mà code sinh ra
+      - ./:/app
